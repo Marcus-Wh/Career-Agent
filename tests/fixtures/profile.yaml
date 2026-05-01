@@ -1,0 +1,19 @@
+name: Test User
+location: Remote
+remote_preference: remote_first
+salary_min: 80000
+
+certifications:
+  - CompTIA A+
+  - AZ-900
+
+skills:
+  - networking
+  - Linux administration
+
+target_roles:
+  - Cloud Support Engineer
+  - Systems Administrator
+
+constraints:
+  - No visa sponsorship required

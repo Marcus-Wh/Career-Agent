@@ -1,0 +1,10 @@
+career.db
+.env
+/profile.yaml
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+dist/
+*.egg-info/
+career-ui/node_modules/

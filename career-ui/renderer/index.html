@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- CSP: default-src 'self' blocks inline <script> and <style> — use external .js/.css files only -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+  <link rel="stylesheet" href="style.css">
+  <title>Career Agent</title>
+</head>
+<body>
+
+<header>
+  <span class="app-title">Career Agent</span>
+  <nav class="tabs">
+    <button class="tab active" data-tab="jobs">Jobs</button>
+    <button class="tab" data-tab="profile">Profile</button>
+  </nav>
+</header>
+
+<div id="env-warning" class="banner hidden"></div>
+
+<!-- ── Jobs Tab ──────────────────────────────────────────── -->
+<main id="tab-jobs" class="tab-content active">
+
+  <div class="stat-cards">
+    <div class="card"><div class="card-value" id="stat-total">—</div><div class="card-label">Total</div></div>
+    <div class="card green"><div class="card-value" id="stat-apply">—</div><div class="card-label">Apply</div></div>
+    <div class="card yellow"><div class="card-value" id="stat-review">—</div><div class="card-label">Review</div></div>
+    <div class="card dim"><div class="card-value" id="stat-skip">—</div><div class="card-label">Skip</div></div>
+    <div class="card blue"><div class="card-value" id="stat-applied">—</div><div class="card-label">Applied</div></div>
+  </div>
+
+  <div class="toolbar">
+    <button id="btn-fetch" class="btn-primary">Fetch Jobs</button>
+    <button id="btn-score" class="btn-primary">Score Jobs</button>
+    <label class="toggle-label">
+      <input type="checkbox" id="show-dismissed">
+      Show dismissed
+    </label>
+  </div>
+
+  <div id="log-area" class="hidden">
+    <pre id="log-output"></pre>
+  </div>
+
+  <div class="split-panel">
+    <div class="list-pane">
+      <div id="job-empty" class="empty-state hidden">No jobs found. Click Fetch Jobs to get started.</div>
+      <table id="job-table" class="hidden">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Score</th>
+            <th>Conf</th>
+            <th>Action</th>
+            <th>Status</th>
+            <th>Title</th>
+            <th>Company</th>
+            <th>Location</th>
+            <th>Salary</th>
+          </tr>
+        </thead>
+        <tbody id="job-tbody"></tbody>
+      </table>
+    </div>
+
+    <div id="detail-panel" class="detail-pane hidden">
+      <button id="detail-close" class="close-btn">✕</button>
+      <h2 id="detail-title"></h2>
+      <div id="detail-company" class="detail-company"></div>
+      <div id="detail-meta" class="detail-meta"></div>
+      <div class="detail-actions">
+        <button id="detail-apply" class="btn-green">Apply</button>
+        <button id="detail-dismiss" class="btn-dim">Dismiss</button>
+        <button id="detail-open" class="btn-primary">Open in Browser</button>
+      </div>
+      <hr>
+      <div id="detail-description" class="detail-description"></div>
+    </div>
+  </div>
+
+</main>
+
+<!-- ── Profile Tab ───────────────────────────────────────── -->
+<main id="tab-profile" class="tab-content hidden">
+  <div class="profile-form">
+
+    <div class="field-row">
+      <label>Name</label>
+      <input type="text" id="profile-name">
+    </div>
+    <div class="field-row">
+      <label>Location</label>
+      <input type="text" id="profile-location">
+    </div>
+    <div class="field-row">
+      <label>Remote Preference</label>
+      <select id="profile-remote">
+        <option value="remote_first">Remote First</option>
+        <option value="remote_only">Remote Only</option>
+        <option value="hybrid">Hybrid</option>
+        <option value="onsite">On-site</option>
+      </select>
+    </div>
+    <div class="field-row">
+      <label>Salary Min ($)</label>
+      <input type="number" id="profile-salary" step="1000">
+    </div>
+
+    <div class="field-section">
+      <label>Certifications</label>
+      <div class="tag-container" id="tags-certs"></div>
+      <input type="text" id="input-certs" class="tag-input" placeholder="Type and press Enter to add">
+    </div>
+
+    <div class="field-section">
+      <label>Skills</label>
+      <div class="tag-container" id="tags-skills"></div>
+      <input type="text" id="input-skills" class="tag-input" placeholder="Type and press Enter to add">
+    </div>
+
+    <div class="field-section">
+      <label>Target Roles</label>
+      <div class="tag-container" id="tags-roles"></div>
+      <input type="text" id="input-roles" class="tag-input" placeholder="Type and press Enter to add">
+    </div>
+
+    <div class="save-row">
+      <button id="btn-save-profile" class="btn-primary">Save Profile</button>
+      <span id="profile-save-msg"></span>
+    </div>
+
+  </div>
+</main>
+
+<script src="tabs.js"></script>
+<script src="jobs.js"></script>
+<script src="profile.js"></script>
+</body>
+</html>
