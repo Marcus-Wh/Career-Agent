@@ -11,7 +11,7 @@ A personal job search tool that fetches listings from Adzuna and JSearch, scores
 - Pulls job listings from **Adzuna** and **JSearch (RapidAPI)** for every role in your profile
 - Embeds each listing and your profile using **OpenAI text-embedding-3-small**
 - Scores jobs on a 0–100 scale combining semantic similarity, cert matches, title relevance, location preference, and salary floor
-- Stores everything locally in **SQLite** — no cloud, no account required
+- Stores everything locally in **SQLite**  no cloud, no account required
 - Desktop UI lets you review, apply, and dismiss jobs without touching the CLI
 
 ---
@@ -25,7 +25,7 @@ A personal job search tool that fetches listings from Adzuna and JSearch, scores
 | Scoring | OpenAI embeddings + rule-based scoring |
 | Storage | SQLite via `better-sqlite3` (UI) and Python `sqlite3` (CLI) |
 | Desktop UI | Electron 35, vanilla JS, contextBridge IPC |
-| Config | `profile.yaml` — your skills, certs, target roles, salary floor |
+| Config | `profile.yaml`  your skills, certs, target roles, salary floor |
 
 ---
 
@@ -34,7 +34,7 @@ A personal job search tool that fetches listings from Adzuna and JSearch, scores
 ### Prerequisites
 
 - Python 3.11+
-- [uv](https://github.com/astral-sh/uv) — Python package manager
+- [uv](https://github.com/astral-sh/uv)  Python package manager
 - Node.js 18+
 - API keys for [Adzuna](https://developer.adzuna.com/), [JSearch (RapidAPI)](https://rapidapi.com/letscrape-6bRBa3QguO5/api/jsearch), and [OpenAI](https://platform.openai.com/)
 
@@ -85,10 +85,10 @@ npm exec -- electron-rebuild -f -w better-sqlite3
 Double-click `career-ui/launch.bat` to open the app.
 
 **Workflow:**
-1. Click **Fetch Jobs** — pulls listings for all your target roles
-2. Click **Score Jobs** — embeds and scores everything against your profile
-3. Click a job row — opens the detail panel with Apply / Dismiss / Open in Browser
-4. **Profile tab** — edit your certs, skills, and target roles, then Save and re-score
+1. Click **Fetch Jobs**  pulls listings for all your target roles
+2. Click **Score Jobs**  embeds and scores everything against your profile
+3. Click a job row  opens the detail panel with Apply / Dismiss / Open in Browser
+4. **Profile tab**  edit your certs, skills, and target roles, then Save and re-score
 
 ### CLI
 
@@ -153,9 +153,9 @@ career-agent/
 │   ├── lib/              # db.js, stats.js, profileYaml.js
 │   └── renderer/         # index.html, jobs.js, profile.js, style.css
 ├── tests/                # Python tests (pytest)
-├── profile.yaml          # Your profile — gitignored
-├── .env                  # API keys — gitignored
-└── career.db             # SQLite database — gitignored
+├── profile.yaml          # Your profile 
+├── .env                  # API keys  
+└── career.db             # SQLite database  
 ```
 
 ---
